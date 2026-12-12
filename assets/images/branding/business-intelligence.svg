@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="field" x1="38" y1="24" x2="599" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172B45"/>
+      <stop offset="1" stop-color="#0B1422"/>
+    </linearGradient>
+    <radialGradient id="core-glow" cx="0" cy="0" r="1" gradientTransform="translate(320 238) rotate(90) scale(198 225)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8B77B" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#D8B77B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flow-line" x1="56" y1="238" x2="588" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8B77B" stop-opacity=".08"/>
+      <stop offset=".48" stop-color="#D8B77B" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#F5F3EE" stop-opacity=".12"/>
+    </linearGradient>
+    <pattern id="topology" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#F5F3EE" fill-opacity=".12"/>
+    </pattern>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="478" rx="26" fill="url(#field)" stroke="#D8B77B" stroke-opacity=".42"/>
+  <rect x="2" y="2" width="636" height="476" rx="25" fill="url(#topology)" opacity=".55"/>
+  <rect x="2" y="2" width="636" height="476" rx="25" fill="url(#core-glow)"/>
+
+  <g stroke="#F5F3EE" stroke-opacity=".09">
+    <path d="M25 238h590M320 24v432"/>
+    <circle cx="320" cy="238" r="116"/>
+    <circle cx="320" cy="238" r="164" stroke-dasharray="2 8"/>
+    <path d="M75 110c78 28 102 73 107 128-5 55-29 100-107 128M565 110c-78 28-102 73-107 128 5 55 29 100 107 128"/>
+  </g>
+
+  <g stroke="url(#flow-line)" stroke-width="1.6">
+    <path d="M54 238c92 0 120-44 196-44 33 0 51 24 70 44 24 25 48 48 86 48 69 0 89-48 180-48"/>
+    <path d="M54 252c92 0 125 43 198 43 30 0 48-23 68-43 25-26 49-48 86-48 68 0 91 48 180 48"/>
+    <path d="M180 145c58 10 92 44 123 82M460 145c-58 10-92 44-123 82M180 331c58-10 92-44 123-82M460 331c-58-10-92-44-123-82"/>
+  </g>
+
+  <g stroke="#D8B77B" stroke-opacity=".72" stroke-width="1.4">
+    <path d="M180 145c55 0 88 34 140 93 52-59 85-93 140-93"/>
+    <path d="M180 331c55 0 88-34 140-93 52 59 85 93 140 93"/>
+  </g>
+
+  <g>
+    <circle cx="320" cy="238" r="57" fill="#101F35" fill-opacity=".9" stroke="#D8B77B" stroke-opacity=".74"/>
+    <circle cx="320" cy="238" r="43" stroke="#F5F3EE" stroke-opacity=".2"/>
+    <path d="M320 204v68M286 238h68M296 214l48 48M344 214l-48 48" stroke="#D8B77B" stroke-opacity=".62" stroke-width="1.2"/>
+    <circle cx="320" cy="238" r="8" fill="#D8B77B"/>
+    <circle cx="320" cy="238" r="17" stroke="#D8B77B" stroke-opacity=".42"/>
+  </g>
+
+  <g fill="#101F35" stroke="#D8B77B" stroke-width="1.4">
+    <circle cx="142" cy="145" r="39"/>
+    <circle cx="498" cy="145" r="39"/>
+    <circle cx="142" cy="331" r="39"/>
+    <circle cx="498" cy="331" r="39"/>
+  </g>
+  <g stroke="#F5F3EE" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".82" stroke-width="1.5">
+    <path d="M128 145h28M142 131v28M132 135l20 20M152 135l-20 20"/>
+    <circle cx="490" cy="139" r="5"/><circle cx="506" cy="139" r="5"/><circle cx="498" cy="153" r="5"/>
+    <path d="m490 139 8 14 8-14M476 166h44"/>
+    <circle cx="132" cy="331" r="3"/><circle cx="142" cy="321" r="3"/><circle cx="153" cy="331" r="3"/>
+    <circle cx="132" cy="342" r="3"/><circle cx="153" cy="342" r="3"/>
+    <path d="m134 329 6-6 7 0 5 6m-18 4 7 0 5 7 7-7"/>
+    <path d="M486 320a16 16 0 0 1 25 7M510 340a16 16 0 0 1-25-7"/>
+    <path d="m508 322 3 5-6 1M488 338l-3-5 6-1"/>
+  </g>
+
+  <g fill="#D8B77B">
+    <circle cx="180" cy="145" r="3.5"/>
+    <circle cx="460" cy="145" r="3.5"/>
+    <circle cx="180" cy="331" r="3.5"/>
+    <circle cx="460" cy="331" r="3.5"/>
+    <circle cx="54" cy="238" r="2.5" fill-opacity=".68"/>
+    <circle cx="586" cy="238" r="2.5" fill-opacity=".68"/>
+  </g>
+
+  <g fill="#F5F3EE" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6">
+    <text x="142" y="95" text-anchor="middle">BUSINESS</text>
+    <text x="498" y="95" text-anchor="middle">SYSTEMS</text>
+    <text x="142" y="394" text-anchor="middle">CONNECTED DATA</text>
+    <text x="498" y="394" text-anchor="middle">TRANSFORMATION</text>
+  </g>
+  <g fill="#D8B77B">
+    <circle cx="112" cy="95" r="2"/>
+    <circle cx="468" cy="95" r="2"/>
+    <circle cx="112" cy="394" r="2"/>
+    <circle cx="468" cy="394" r="2"/>
+  </g>
+</svg>
