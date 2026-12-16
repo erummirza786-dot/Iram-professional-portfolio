@@ -19,11 +19,12 @@ project. Do not add assumed qualifications, achievements or contact details.
 
 ## Current Structure
 
-- `index.html` - Semantic page sections, navigation, project content and the accessible CV viewer.
+- `index.html` - Semantic page sections, navigation, project content and accessible document viewers.
 - `css/style.css` - Theme variables, responsive layouts, component styling and animations.
-- `js/main.js` - Navigation, themes, project interactions, animations and PDF viewer behavior.
+- `js/main.js` - Navigation, themes, project interactions, animations and view-only report/CV viewers.
 - `assets/images/` - Project screenshots and original local branding illustrations in `branding/`; no portrait is used.
 - `assets/documents/` - The view-only CV PDF and other approved documents.
+- `assets/Reports/` - Ten illustrative Excel and PDF reports shown from the existing project cards.
 - `README.md` - Project information and setup guidance.
 
 ## Browser Libraries and External Requests
@@ -39,8 +40,20 @@ project. Do not add assumed qualifications, achievements or contact details.
   `assets/vendor/GSAP-LICENSE.txt`; Lenis's MIT license is included in
   `assets/vendor/LICENSE-lenis-1.1.20.txt`. Lenis's matching source map is
   included so browser developer tools can resolve its local source-map reference.
-- [PDF.js](https://mozilla.github.io/pdf.js/) is still loaded from its CDN only
-  when a visitor opens the CV viewer.
+- [PDF.js](https://mozilla.github.io/pdf.js/) is loaded from its CDN only when
+  a visitor opens the CV or a portfolio PDF report.
+- [ExcelJS](https://github.com/exceljs/exceljs) is loaded from jsDelivr only
+  when a visitor opens an Excel report. Its read-only worksheet preview shows
+  common cell formatting, number formats, merged cells and column widths where
+  supported. [SheetJS](https://sheetjs.com/) is loaded only as a compatibility
+  parser when ExcelJS cannot read a workbook package. Fallback previews keep
+  formatted values and merges where supported, but may omit font, border or
+  alignment details.
+- [Chart.js](https://www.chartjs.org/), JSZip and the Chart.js data-label
+  plugin are loaded only for workbooks containing embedded charts. Supported
+  bar, line and doughnut charts are rebuilt from the workbook's referenced
+  worksheet cells; an existing dashboard screenshot is shown on that sheet
+  when a chart cannot be reconstructed.
 - [Google Fonts](https://fonts.google.com/) supplies the portfolio typography
   with `display=swap` and preconnected font origins.
 - Tailwind CSS is not currently used by the page, so its development CDN has
@@ -60,14 +73,19 @@ to a static host such as GitHub Pages.
 
 ## Running the Project
 
-Run the site through an existing local or hosted web server. The CV viewer uses
-PDF.js to fetch and render the PDF, which browsers block when the page is opened
-directly as a `file://` URL. An existing VS Code Live Server setup or a static
-host can serve the site; no Node.js installation is required for the current
-project.
+Run the site through an existing local or hosted web server. The CV and report
+viewers fetch their documents through the browser, which browsers block when
+the page is opened directly as a `file://` URL. An existing VS Code Live Server
+or another static host can serve it; no Node.js installation is required for
+the current project.
 
-The CV is displayed in a custom view-only viewer with scrolling and zoom controls;
-the viewer does not provide download, print or save buttons.
+The CV and portfolio reports are displayed in custom view-only viewers. Excel
+workbooks retain their original `.xlsx` files and expose worksheets as
+scrollable, read-only tables. Supported embedded charts use the workbook's
+cell data; dashboard screenshots provide a zoomable fallback where charts are
+absent or unsupported. PDF reports support page navigation, scrolling and
+zoom. These viewers do not provide download, print, export or editing controls.
+All report projects use illustrative sample business data.
 
 ## Beginner-Friendly Next Steps
 
