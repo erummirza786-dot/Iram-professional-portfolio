@@ -2284,19 +2284,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
           if (!context) throw new Error(`Could not render CV page ${pageNumber}.`);
 
-          canvas.className = "cv-document-page";
+          const cvPreviewPixelRatio = Math.max(pixelRatio, 2.5);
+canvas.className = "cv-document-page";
           canvas.setAttribute("role", "img");
           canvas.setAttribute("aria-label", `CV page ${pageNumber} of ${cvPdfDocument.numPages}`);
           canvas.setAttribute("aria-describedby", `cv-page-text-${pageNumber}`);
-          canvas.width = Math.ceil(viewport.width * pixelRatio);
-          canvas.height = Math.ceil(viewport.height * pixelRatio);
+          canvas.width = Math.ceil(viewport.width * cvPreviewPixelRatio);
+          canvas.height = Math.ceil(viewport.height * cvPreviewPixelRatio);
           canvas.style.width = `${viewport.width}px`;
           canvas.style.height = `${viewport.height}px`;
 
           await page.render({
             canvasContext: context,
             viewport,
-            transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0],
+            transform: cvPreviewPixelRatio === 1 ? null : [cvPreviewPixelRatio, 0, 0, cvPreviewPixelRatio, 0, 0],
           }).promise;
           if (renderVersion !== cvRenderVersion) return;
 
